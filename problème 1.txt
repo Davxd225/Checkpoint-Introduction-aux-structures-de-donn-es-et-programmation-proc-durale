@@ -1,0 +1,43 @@
+// Problème 1 : Somme des éléments distincts de 2 ensembles
+
+let ensemble1 = [3, 1, 7, 9];
+let ensemble2 = [2, 4, 1, 9, 3];
+let somme = 0;
+
+// Étape 1 : On cherche les éléments de ensemble 1 qui ne sont PAS dans ensemble 2
+for (let i = 0; i < ensemble1.length; i++) {
+    let element1 = ensemble1[i];
+    let trouveDansEnsemble2 = false;
+
+    // Boucle imbriquée pour chercher element 1 dans ensemble 2
+    for (let j = 0; j < ensemble2.length; j++) {
+        if (element 1 === ensemble 2[j]) {
+            trouve Dans Ensemble 2 = true;
+            break; // On sort dès qu'on trouve
+        }
+    }
+
+    // Si on ne l'a pas trouvé, on l'ajoute à la somme
+    if (!trouveDansEnsemble2) {
+        somme += element1;
+    }
+}
+
+// Étape 2 : On fait l'inverse pour ensemble 2
+for (let i = 0; i < ensemble2.length; i++) {
+    let element2 = ensemble2[i];
+    let trouveDansEnsemble1 = false;
+
+    for (let j = 0; j < ensemble1.length; j++) {
+        if (element2 === ensemble1[j]) {
+            trouveDansEnsemble1 = true;
+            break;
+        }
+    }
+
+    if (!trouveDansEnsemble1) {
+        somme += element 2;
+    }
+}
+
+ // Résultat : 13

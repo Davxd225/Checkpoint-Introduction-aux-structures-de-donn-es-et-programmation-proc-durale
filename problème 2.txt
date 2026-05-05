@@ -1,0 +1,59 @@
+// Problème 2 : Produit scalaire et vecteurs orthogonaux
+
+// ===== VERSION 1 : Avec PROCÉDURE =====
+// Variable globale ps pour stocker le résultat de la procédure
+let ps = 0;
+
+// Procédure dot_product : modifie la variable globale ps, ne return rien
+function dot_product_procedure(v1, v2) {
+    ps = 0; // Réinitialisation à chaque appel
+    for (let i = 0; i < v1.length; i++) {
+        ps = ps + v1[i] * v2[i];
+    }
+}
+
+// ===== VERSION 2 : Avec FONCTION =====
+// Fonction dot_product : return le résultat
+function dot_product_fonction(v1, v2) {
+    let resultat = 0;
+    for (let i = 0; i < v1.length; i++) {
+        resultat = resultat + v1[i] * v2[i];
+    }
+    return resultat;
+}
+
+// ===== ALGORITHME PRINCIPAL =====
+// Tableau de n couples de vecteurs à tester
+let nCouples = [
+    [[1, 2, 3], [4, 5, 6]], // PS = 32 → pas orthogonaux
+    [[1, 0], [0, 1]], // PS = 0 → orthogonaux
+    [[3, 2], [-2, 3]] // PS = 0 → orthogonaux
+];
+
+console.log("=== Test avec la PROCÉDURE ===");
+for (let k = 0; k < nCouples.length; k++) {
+    let vecteur1 = nCouples[k][0];
+    let vecteur2 = nCouples[k][1];
+
+    dot_product_procedure(vecteur1, vecteur2); // Appel procédure
+
+    if (ps === 0) {
+        console.log(vecteur1, "et", vecteur2, "sont ORTHOGONAUX");
+    } else {
+        console.log(vecteur1, "et", vecteur2, "ne sont PAS orthogonaux. PS =", ps);
+    }
+}
+
+console.log("\n=== Test avec la FONCTION ===");
+for (let k = 0; k < nCouples.length; k++) {
+    let vecteur1 = nCouples[k][0];
+    let vecteur2 = nCouples[k][1];
+
+    let produitScalaire = dot_product_fonction(vecteur1, vecteur2); // Appel fonction
+
+    if (produitScalaire === 0) {
+        (vecteur1, "et", vecteur2, "sont ORTHOGONAUX");
+    } else {
+        (vecteur1, "et", vecteur2, "ne sont PAS orthogonaux. PS =", produitScalaire);
+    }
+}
